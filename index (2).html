@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5b3df5"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Agenda"><title>Minha Agenda Financeira</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;--bg:#f4f5f9;--card:#fff;--tx:#1b1d29;--mu:#6b7085;--pr:#5b3df5;--ok:#12a150;--ng:#e0393e;--wn:#e8890c;--bd:#e5e7ef;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13141c;--card:#1d1f2b;--tx:#eef0f8;--mu:#9a9fb5;--pr:#8a74ff;--ok:#3ccf7e;--ng:#ff6b6f;--wn:#ffb04a;--bd:#2c2f3f;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#13141c;--card:#1d1f2b;--tx:#eef0f8;--mu:#9a9fb5;--pr:#8a74ff;--ok:#3ccf7e;--ng:#ff6b6f;--wn:#ffb04a;--bd:#2c2f3f;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px}
+#app{max-width:480px;margin:0 auto;padding:14px 14px 100px}
+h1{font-size:20px;margin:4px 0 12px}h3{margin:18px 0 8px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mu{color:var(--mu);font-size:12px}.ok{color:var(--ok)}.ng{color:var(--ng)}.wn{color:var(--wn)}
+.big{font-size:28px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px}
+.mini b{display:block;font-size:16px;margin-top:2px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav div{display:flex;width:100%;max-width:480px}.nav button{flex:1;background:none;border:0;color:var(--mu);padding:10px 0;font-size:11px;cursor:pointer}
+.nav button span{display:block;font-size:20px}.nav button.on{color:var(--pr);font-weight:700}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}.item:last-child{border:0}
+.dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;flex:none}
+.item .t{flex:1;min-width:0}.item .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+button.b{background:var(--pr);color:#fff;border:0;border-radius:10px;padding:7px 11px;font-size:12px;cursor:pointer}
+button.g{background:none;border:1px solid var(--bd);color:var(--mu);border-radius:10px;padding:6px 9px;font-size:12px;cursor:pointer}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;background:var(--bg);color:var(--mu)}
+a.g{text-decoration:none;display:inline-block}.alert{background:var(--wn);color:#1b1d29;border-radius:14px;padding:12px;margin-bottom:12px;font-weight:600}
+.fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:calc(76px + env(safe-area-inset-bottom,0px));width:54px;height:54px;border-radius:50%;background:var(--pr);color:#fff;border:0;font-size:28px;box-shadow:0 6px 16px #0004;cursor:pointer}
+.bar{height:9px;border-radius:9px;background:var(--bg);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%}
+.cols{display:flex;align-items:flex-end;gap:10px;height:130px;margin-top:10px}.cols>div{flex:1;text-align:center}
+.cols .pair{display:flex;gap:3px;align-items:flex-end;justify-content:center;height:105px}.cols .pair i{width:14px;border-radius:5px 5px 0 0}
+.donut{width:130px;height:130px;border-radius:50%;margin:auto;position:relative}.donut:after{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--card)}
+.seg{display:flex;gap:6px;margin-bottom:10px}.seg button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer;font-size:13px}.seg .on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.modal{position:fixed;inset:0;background:#0007;display:none;align-items:flex-end;justify-content:center;z-index:9}.modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));max-height:90%;overflow:auto}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
+input,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:15px}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.mnav button{background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:10px;width:38px;height:34px;cursor:pointer}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px 4px;text-align:left;border-bottom:1px solid var(--bd)}
+</style></head><body><div id="app"></div>
+<div class="nav"><div id="nav"></div></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<script>
+const CATS={'Contas pessoais':['#5b3df5','👤'],'Moradia':['#0e9aa7','🏠'],'iFood':['#ea1d2c','🍔'],'Mercado':['#12a150','🛒'],'Transporte':['#e8890c','🚗'],'Lazer':['#d63fa0','🎮'],'Saúde':['#3b82f6','💊'],'Outros':['#8b8fa3','📦'],'Salário':['#12a150','💰'],'Extra':['#12a150','✨']};
+const EXP=Object.keys(CATS).slice(0,8),INC=['Salário','Extra'];
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const TODAY=iso(new Date()),NOW=TODAY.slice(0,7);
+const shift=(k,n)=>{const[y,m]=k.split('-').map(Number),d=new Date(y,m-1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+const MN=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const mlabel=k=>MN[+k.slice(5)-1]+'/'+k.slice(2,4);
+const dbr=s=>s.slice(8)+'/'+s.slice(5,7);
+let S={ov:{},ser:[],tx:[],inv:[],cdi:13.65,tab:'home',month:NOW,filter:'all',pu:5,pdays:360,ntf:0};
+let uid=1;
+function save(){try{localStorage.setItem('agenda-fin',JSON.stringify({tx:S.tx,inv:S.inv,cdi:S.cdi,bank:S.bank,ser:S.ser,ov:S.ov,rv:2,z:1,uid}))}catch(e){}}
+function seed(){
+ const v=[0,40,-30,60],ifd=[310,420,380,450],mer=[620,540,700,580];
+ for(let o=-3;o<=0;o++){const k=shift(NOW,o),p=o<0||0;
+  const add=(d,c,val,t,desc,paid)=>S.tx.push({id:uid++,desc,cat:c,val,date:k+'-'+pad(d),type:t,paid});
+  add(5,'Salário',5200,'inc','Salário',o<0||5<=+TODAY.slice(8));
+  if(o==0)add(+TODAY.slice(8)+6>28?28:+TODAY.slice(8)+6,'Extra',600,'inc','Freelance',false);
+  add(6,'Moradia',1400,'exp','Aluguel',o<0||6<=+TODAY.slice(8)-0&&true);
+  add(10,'Contas pessoais',180+v[o+3],'exp','Energia',o<0||+TODAY.slice(8)>10);
+  add(12,'Contas pessoais',110,'exp','Internet',o<0||+TODAY.slice(8)>12);
+  add(15,'Contas pessoais',420,'exp','Cartão de crédito',o<0||+TODAY.slice(8)>15);
+  add(8,'iFood',ifd[o+3],'exp','iFood do mês',o<0||+TODAY.slice(8)>8);
+  add(9,'Mercado',mer[o+3],'exp','Supermercado',o<0||+TODAY.slice(8)>9);
+  add(20,'Transporte',260-v[o+3]/2,'exp','Combustível',o<0);
+  add(18,'Lazer',200+v[o+3]*2,'exp','Streaming e saídas',o<0||+TODAY.slice(8)>18);
+  add(22,'Saúde',150,'exp','Plano / farmácia',o<0);}
+ const t=S.tx.find(x=>x.desc=='Energia'&&x.date.startsWith(NOW));if(t){t.date=TODAY;t.paid=false}
+ S.inv=[{id:uid++,bank:'Nubank',prod:'Caixinha 100% CDI',val:3000,pct:100,exempt:false,date:shift(NOW,-4)+'-10',car:0},{id:uid++,bank:'Inter',prod:'LCI 92% CDI',val:5000,pct:92,exempt:true,date:shift(NOW,-2)+'-15',car:180}];
+}
+try{const r=JSON.parse(localStorage.getItem('agenda-fin'));if(r&&r.tx){const zz=r.z===1;S.tx=zz?r.tx:[];S.inv=zz?(r.inv||[]):[];S.cdi=r.rv==2?r.cdi:13.65;S.bank=r.bank;S.ser=zz?(r.ser||[]):[];S.ov=r.ov||{};uid=r.uid||100}else{save()}}catch(e){}
+const inM=k=>S.tx.filter(t=>t.date.startsWith(k));
+const sum=a=>a.reduce((s,t)=>s+t.val,0);
+const exp=a=>a.filter(t=>t.type=='exp'),inc=a=>a.filter(t=>t.type=='inc');
+function byCat(k){const o={};exp(inM(k)).forEach(t=>o[t.cat]=(o[t.cat]||0)+t.val);return o}
+function status(t){return t.paid?'paid':t.date<TODAY?'late':t.date==TODAY?'today':'open'}
+function item(t){const st=status(t),c=CATS[t.cat]||CATS.Outros,isI=t.type=='inc';
+ const lab={paid:isI?'Recebido':'Pago',late:'Atrasada',today:'Vence hoje',open:'A vencer'}[st];
+ const cl={paid:'ok',late:'ng',today:'wn',open:'mu'}[st];
+ return `<div class="item"><div class="dot" style="background:${c[0]}22">${c[1]}</div><div class="t"><b>${t.desc}</b><span class="mu">${t.cat} · ${dbr(t.date)}${t.sid&&!t.tot?' · 🔁 fixa':''} · <span class="${cl}">${lab}</span></span></div>
+ <div style="text-align:right"><b class="${isI?'ok':''}">${isI?'+':''}${fmt(t.val)}</b><div style="margin-top:4px">${t.paid?`<button class="g" onclick="tg(${t.id})">Desfazer</button>`:`<button class="b" onclick="tg(${t.id})">${isI?'Receber':'Pagar'}</button>`} ${!t.paid&&!isI?`<a class="g" target="_blank" rel="noopener" href="${cal(t)}">🔔</a> `:''}<button class="g" onclick="edt(${t.id})">✏️</button> <button class="g" onclick="del(${t.id})">✕</button></div></div></div>`}
+function tg(id){const t=S.tx.find(x=>x.id==id);t.paid=!t.paid;save();render()}
+const addM=(d,i,dy)=>{const k=shift(d.slice(0,7),i),[y,m]=k.split('-').map(Number),ld=new Date(y,m,0).getDate();return k+'-'+pad(Math.min(dy,ld))};
+function ext(){S.ser.forEach(s=>{while(s.last<shift(NOW,12)){s.last=shift(s.last,1);S.tx.push({id:uid++,desc:s.desc,cat:s.cat,val:s.val,date:addM(s.last+'-01',0,s.dy),type:s.type,paid:false,sid:s.sid,tot:0,n:0})}})}
+function toast(m){const e=document.createElement('div');e.className='alert';e.style.cssText='position:fixed;left:14px;right:14px;top:calc(10px + env(safe-area-inset-top,0px));z-index:20;max-width:452px;margin:auto';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),3000)}
+window.alert=toast;function ov(e){S.ov[e.dataset.k]=+e.value;save();render()}
+function zerar(){document.getElementById('sheet').innerHTML=`<h3 style="margin-top:0">Zerar o app?</h3><p class="mu">Apaga todas as contas, recebimentos e investimentos lançados. Não dá para desfazer.</p><button class="b" style="width:100%;padding:12px;background:var(--ng)" onclick="zero()">Sim, apagar tudo</button><button class="g" style="width:100%;margin-top:8px" onclick="cm()">Cancelar</button>`;document.getElementById('modal').classList.add('on')}
+function zero(){S.tx=[];S.ser=[];S.inv=[];S.ov={};S.month=NOW;save();cm();render();toast('App zerado. Pode lançar suas contas.')}
+function edt(id){const t=S.tx.find(x=>x.id==id),I=t.type=='inc',L=[...(I?INC:EXP)];if(!L.includes(t.cat))L.push(t.cat);const base=t.tot?t.desc.replace(/ \(\d+\/\d+\)$/,''):t.desc;
+ document.getElementById('sheet').innerHTML=`<h3 style="margin-top:0">Editar ${I?'recebimento':'conta'}</h3><label>Nome</label><input id="e1" value="${base.replace(/"/g,'&quot;')}"><label>Categoria</label><select id="e2">${L.map(c=>`<option ${c==t.cat?'selected':''}>${c}</option>`).join('')}</select><label>Valor (R$)</label><input id="e3" type="number" step="0.01" value="${t.val}"><label>Data de vencimento</label><input id="e4" type="date" value="${t.date}"><label>Situação</label><select id="e5"><option value="0" ${t.paid?'':'selected'}>${I?'A receber':'A pagar'}</option><option value="1" ${t.paid?'selected':''}>${I?'Recebido':'Pago'}</option></select>${t.tot?`<div class="grid"><div><label>Parcela atual</label><input id="e6" type="number" min="1" value="${t.n}"></div><div><label>Total de parcelas</label><input id="e7" type="number" min="1" value="${t.tot}"></div></div>`:''}${t.sid?`<label style="display:flex;gap:8px;align-items:center;color:var(--tx);margin-top:10px"><input type="checkbox" id="e8" checked style="width:auto"> Aplicar também às próximas ${t.tot?'parcelas':'repetições'}</label>`:''}<button class="b" style="width:100%;padding:12px;margin-top:12px" onclick="edtSave(${id})">Salvar alterações</button><button class="g" style="width:100%;margin-top:8px" onclick="cm()">Cancelar</button>`;document.getElementById('modal').classList.add('on')}
+function edtSave(id){const g=i=>document.getElementById(i),t=S.tx.find(x=>x.id==id),nm=g('e1').value.trim(),v=+g('e3').value,d=g('e4').value;if(!nm||!v||!d){toast('Preencha nome, valor e data.');return}
+ const od=t.date,dy=+d.slice(8);t.cat=g('e2').value;t.val=v;t.date=d;t.paid=g('e5').value=='1';
+ let n=t.n,N=t.tot;if(t.tot){n=Math.max(1,+g('e6').value||t.n);N=Math.max(n,+g('e7').value||t.tot);t.n=n;t.tot=N;t.desc=nm+' ('+n+'/'+N+')'}else t.desc=nm;
+ const ap=g('e8');
+ if(t.sid&&ap&&ap.checked){const fut=S.tx.filter(x=>x.sid==t.sid&&x.id!=t.id&&x.date>od).sort((a,b)=>a.date<b.date?-1:1);
+  if(t.tot){const rmv=new Set();fut.forEach((x,i)=>{const k=n+1+i;if(k>N){rmv.add(x.id);return}x.n=k;x.tot=N;x.desc=nm+' ('+k+'/'+N+')';x.cat=t.cat;x.val=v;x.date=addM(d,i+1,dy)});S.tx=S.tx.filter(x=>!rmv.has(x.id));for(let k=n+1+fut.length;k<=N;k++)S.tx.push({id:uid++,desc:nm+' ('+k+'/'+N+')',cat:t.cat,val:v,date:addM(d,k-n,dy),type:t.type,paid:false,sid:t.sid,tot:N,n:k})}
+  else{fut.forEach(x=>{x.desc=nm;x.cat=t.cat;x.val=v;x.date=addM(x.date,0,dy)});const s=S.ser.find(z=>z.sid==t.sid);if(s){s.desc=nm;s.cat=t.cat;s.val=v;s.dy=dy}}}
+ save();cm();render()}
+function recForm(){form('tx');stype('inc');document.getElementById('f5').value='f'}
+async function upd(m){if(S.ld)return;S.ld=1;if(m)render();try{const g=async n=>{const r=await fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.'+n+'/dados/ultimos/1?formato=json');if(!r.ok)throw 0;return (await r.json())[0]},c=await g(4389),s=await g(432);S.cdi=+c.valor;S.selic=+s.valor;S.rt={cdi:S.cdi,selic:S.selic,data:c.data,t:Date.now()};try{localStorage.setItem('agenda-rates',JSON.stringify(S.rt))}catch(e){}save();if(m)toast('Taxas atualizadas: CDI '+S.cdi+'% a.a.')}catch(e){if(m)toast('Não consegui buscar as taxas agora. Confira a internet e tente de novo.')}S.ld=0;render()}
+const IMP={rows:null};
+function csv(t){const l=t.split(/\r?\n/).find(x=>x.trim())||'',dl=[';','\t',','].map(d=>[d,l.split(d).length]).sort((a,b)=>b[1]-a[1])[0][0],R=[];let r=[],c='',q=0;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=0}else c+=ch}else if(ch=='"')q=1;else if(ch==dl){r.push(c);c=''}else if(ch=='\n'){r.push(c);R.push(r);r=[];c=''}else if(ch!='\r')c+=ch}r.push(c);R.push(r);return R.filter(x=>x.some(y=>String(y).trim()))}
+function num(s){s=String(s).replace(/[R$\s\u00a0]/g,'');if(!s)return NaN;const ng=/^\(.*\)$/.test(s)||s.includes('-');s=s.replace(/[()\-+]/g,'');if(/,\d{1,2}$/.test(s))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'');const n=parseFloat(s);return isNaN(n)?NaN:(ng?-n:n)}
+function dt(s){s=String(s).trim();let m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);if(m){let y=+m[3];if(y<100)y+=2000;return y+'-'+pad(+m[2])+'-'+pad(+m[1])}m=s.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[0]:null}
+function rc(k,inc){const f=Object.keys(CATS).find(x=>x.toLowerCase()==k.toLowerCase());if(f)return f;const P=['#0e9aa7','#d63fa0','#e8890c','#3b82f6','#8b5cf6','#ef4444','#14b8a6','#a16207'];CATS[k]=[P[Object.keys(CATS).length%P.length],{pet:'🐾',praia:'🏖️','pensão':'🤝'}[k.toLowerCase()]||'🏷️'];if(inc){if(!INC.includes(k))INC.push(k)}else if(!EXP.includes(k))EXP.push(k);return k}
+function mc(c,d,inc){const t=(c+' '+d).toLowerCase();if(c.trim())return rc(c.trim(),inc);if(inc)return /sal[áa]rio/.test(t)?'Salário':'Extra';if(/ifood|i-food|delivery|restaurante|lanche/.test(t))return 'iFood';if(/mercado|supermerc|atacad|feira|padaria/.test(t))return 'Mercado';if(/aluguel|condom|moradia|iptu|financiamento/.test(t))return 'Moradia';if(/uber|combust|gasolina|transp|ônibus|onibus|estaciona|ipva|carro/.test(t))return 'Transporte';if(/lazer|stream|netflix|spotify|cinema|viagem|jogo/.test(t))return 'Lazer';if(/sa[úu]de|farm|m[ée]dic|plano|dentis|academia|consulta/.test(t))return 'Saúde';if(/luz|energia|[áa]gua|internet|telefone|celular|cart[ãa]o|pessoa|g[áa]s/.test(t))return 'Contas pessoais';return 'Outros'}
+function impOpen(){IMP.rows=null;document.getElementById('sheet').innerHTML=`<h3 style="margin-top:0">📥 Importar do Contas em Dia</h3><p class="mu">No app Contas em Dia, procure a opção de exportar ou compartilhar (CSV, Excel/planilha ou texto), salve o arquivo e escolha-o aqui. Ou copie a lista de contas e cole abaixo. Precisa ter descrição, valor e data de vencimento.</p><input type="file" onchange="impFile(this.files[0])"><label>Ou cole o texto aqui</label><textarea id="ft2" rows="4" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:14px" placeholder="Descrição;Valor;Vencimento;Pago"></textarea><button class="g" style="margin-top:6px" onclick="impParse(document.getElementById('ft2').value)">Ler texto colado</button><div id="ip"></div><button class="g" style="width:100%;margin-top:10px" onclick="cm()">Fechar</button>`;document.getElementById('modal').classList.add('on')}
+function impMsg(m){document.getElementById('ip').innerHTML='<p class="ng">'+m+'</p>'}
+function impFile(f){if(!f)return;if(/\.xlsx?$/i.test(f.name))return impX(f);const r=new FileReader();r.onload=e=>{const t=String(e.target.result);if(/^SQLite format|^PK\u0003\u0004/.test(t)||t.slice(0,2000).includes('\u0000'))return impMsg('Este arquivo ('+f.name+') é um backup interno e não dá para ler aqui. No Contas em Dia, use Exportar/Relatório em planilha (CSV ou Excel), ou copie a lista e cole no campo abaixo.');impParse(t)};r.readAsText(f)}
+function impX(f){const go=()=>{const r=new FileReader();r.onload=e=>{try{const wb=XLSX.read(e.target.result,{type:'array',cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]];impRows(XLSX.utils.sheet_to_json(ws,{header:1,raw:false,dateNF:'dd/mm/yyyy',defval:''}))}catch(x){impMsg('Não consegui ler a planilha. Exporte como CSV.')}};r.readAsArrayBuffer(f)};if(window.XLSX)return go();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=go;s.onerror=()=>impMsg('Não consegui carregar o leitor de Excel. Exporte como CSV.');document.head.appendChild(s)}
+function impParse(t){t=String(t).replace(/^\uFEFF/,'').trim();if(!t)return impMsg('Arquivo vazio.');if(/^[\[{]/.test(t)){try{let j=JSON.parse(t);if(!Array.isArray(j))j=Object.values(j).find(Array.isArray)||[];if(!j.length||typeof j[0]!='object')return impMsg('Formato JSON não reconhecido.');const k=[...new Set(j.flatMap(o=>Object.keys(o)))];return impRows([k,...j.map(o=>k.map(c=>o[c]??''))])}catch(e){return impMsg('JSON inválido.')}}impRows(csv(t))}
+function impRows(R){const ci={desc:-1,val:-1,date:-1,cat:-1,paid:-1,type:-1,rep:-1},hd=R.findIndex((r,i)=>i<5&&r.filter(c=>/valor|descri|venc|data|conta|categ|nome|t[íi]tulo/i.test(c)).length>=2);
+ if(hd>=0){R[hd].forEach((c,i)=>{c=String(c);if(/valor|quantia|montante|total/i.test(c)&&ci.val<0)ci.val=i;else if(/venc|data|date/i.test(c)&&ci.date<0)ci.date=i;else if(/categ/i.test(c))ci.cat=i;else if(/repet|recorr/i.test(c))ci.rep=i;else if(/pag|status|situa|quitad|baixa/i.test(c)&&ci.paid<0)ci.paid=i;else if(/tipo|natureza|receita|despesa|entrada|sa[íi]da/i.test(c)&&ci.type<0)ci.type=i;else if(/descri|conta|nome|t[íi]tulo|hist/i.test(c)&&ci.desc<0)ci.desc=i});const v=R[hd].findIndex(c=>/venc/i.test(c));if(v>=0)ci.date=v}
+ const body=R.slice(hd>=0?hd+1:0);
+ if(ci.date<0||ci.val<0){const s=body.find(r=>r.some(c=>dt(c)))||[];s.forEach((c,i)=>{if(ci.date<0&&dt(c)&&!/^\d+$/.test(String(c)))ci.date=i});s.forEach((c,i)=>{if(ci.val<0&&i!=ci.date&&!dt(c)&&/\d/.test(String(c))&&!isNaN(num(c)))ci.val=i});if(ci.desc<0){let b=-1,bl=0;s.forEach((c,i)=>{if(i!=ci.date&&i!=ci.val&&isNaN(num(c))&&String(c).length>bl){bl=String(c).length;b=i}});ci.desc=b}}
+ if(ci.date<0||ci.val<0)return impMsg('Não encontrei as colunas de data e valor. O arquivo precisa ter ao menos descrição, valor e data de vencimento.');
+ const hasNeg=body.some(r=>num(r[ci.val])<0),out=[];
+ body.forEach(r=>{const d=dt(r[ci.date]),v=num(r[ci.val]);if(!d||isNaN(v)||v==0)return;const desc=String(r[ci.desc]??'').trim()||'Importado',tt=String(r[ci.type]??''),isI=ci.type>=0?/receit|entrad|cr[ée]d|receb|provent/i.test(tt):(hasNeg?v>0:/sal[áa]rio|recebimento|receita/i.test(desc)),sp=String(r[ci.paid]??'').trim(),paid=ci.paid>=0?(/pag|quit|receb|sim|ok|conclu|^1$|true|^x$/i.test(sp)&&!/n[ãa]o|pend|abert|aguard/i.test(sp)):d<TODAY;out.push({id:0,desc,cat:mc(String(r[ci.cat]??''),desc,isI),val:Math.abs(v),date:d,type:isI?'inc':'exp',paid,imp:1,rep:ci.rep>=0&&/mensal/i.test(String(r[ci.rep]))})});
+ if(!out.length)return impMsg('Não encontrei lançamentos válidos no arquivo.');
+ IMP.rows=out;const ne=out.filter(x=>x.type=='exp').length,ds=out.map(x=>x.date).sort(),f=s=>s.split('-').reverse().join('/');
+ document.getElementById('ip').innerHTML=`<div class="card" style="margin-top:10px"><b>✅ ${out.length} lançamentos encontrados</b><p class="mu">${ne} despesas e ${out.length-ne} receitas, de ${f(ds[0])} a ${f(ds[ds.length-1])}.${ci.paid<0?' O arquivo não diz o que está pago: as datas passadas entram como pagas e as futuras como a vencer.':''}</p>${out.slice(0,4).map(x=>`<div class="mu">${dbr(x.date)} · ${x.desc} · ${fmt(x.val)} → ${x.cat}</div>`).join('')}<label style="display:flex;gap:8px;align-items:center;color:var(--tx);margin-top:10px"><input type="checkbox" id="wp" checked style="width:auto"> Apagar o que já está no app antes (inclui os dados de exemplo)</label><button class="b" style="width:100%;padding:12px;margin-top:8px" onclick="impGo()">Importar tudo</button></div>`}
+function impGo(){if(!IMP.rows)return;if(document.getElementById('wp').checked){S.tx=[];S.ser=[];S.inv=S.inv.filter(i=>!(i.prod=='Caixinha 100% CDI'&&i.val==3000)&&!(i.prod=='LCI 92% CDI'&&i.val==5000))}const key=x=>x.desc+x.date+x.val,have=new Set(S.tx.map(key));let n=0;const G={};IMP.rows.forEach(x=>{if(!x.rep)return;const k=x.desc+'|'+x.cat;if(!G[k]||x.date>G[k].date)G[k]=x});const sd={};Object.keys(G).forEach(k=>{const g=G[k],m=g.date.slice(0,7);let s=S.ser.find(z=>z.desc==g.desc&&z.cat==g.cat);if(!s){s={sid:uid++,desc:g.desc,cat:g.cat,val:g.val,dy:+g.date.slice(8),type:g.type,last:m};S.ser.push(s)}else if(s.last<m)s.last=m;sd[k]=s.sid});
+ IMP.rows.forEach(x=>{if(have.has(key(x)))return;x.id=uid++;if(x.rep){x.sid=sd[x.desc+'|'+x.cat];x.tot=0;x.n=0}delete x.rep;S.tx.push(x);n++});ext();S.month=NOW;save();cm();render();toast(n+' lançamentos importados')}
+function cal(t){const a=t.date.replace(/-/g,''),n=new Date(t.date+'T12:00');n.setDate(n.getDate()+1);const e=iso(n).replace(/-/g,'');let r='';if(t.sid&&t.tot)r='&recur='+encodeURIComponent('RRULE:FREQ=MONTHLY;COUNT='+(t.tot-t.n+1));else if(t.sid)r='&recur='+encodeURIComponent('RRULE:FREQ=MONTHLY');return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('💸 Pagar: '+t.desc+' '+fmt(t.val))+'&dates='+a+'/'+e+r+'&details='+encodeURIComponent('Lembrete da Minha Agenda Financeira')}
+function del(id){const t=S.tx.find(x=>x.id==id);document.getElementById('sheet').innerHTML=`<h3 style="margin-top:0">Excluir "${t.desc}"?</h3>${t.sid?`<button class="b" style="width:100%;padding:12px;background:var(--ng)" onclick="rm(${id},1)">Esta e as próximas</button><button class="g" style="width:100%;margin-top:8px" onclick="rm(${id},0)">Só esta</button>`:`<button class="b" style="width:100%;padding:12px;background:var(--ng)" onclick="rm(${id},0)">Excluir</button>`}<button class="g" style="width:100%;margin-top:8px" onclick="cm()">Cancelar</button>`;document.getElementById('modal').classList.add('on')}
+function rm(id,all){const t=S.tx.find(x=>x.id==id);S.tx=S.tx.filter(x=>x.id==id?false:!(all&&t.sid&&x.sid==t.sid&&x.date>t.date));if(all&&t.sid)S.ser=S.ser.filter(s=>s.sid!=t.sid);save();cm();render()}
+function mnav(){return `<div class="mnav"><button onclick="mv(-1)">‹</button><b>${mlabel(S.month)}${S.month==NOW?' (atual)':''}</b><button onclick="mv(1)">›</button></div>`}
+function mv(n){S.month=shift(S.month,n);render()}
+function home(){const a=inM(S.month),rec=sum(inc(a).filter(t=>t.paid)),pag=sum(exp(a).filter(t=>t.paid)),ap=sum(exp(a).filter(t=>!t.paid)),ar=sum(inc(a).filter(t=>!t.paid));
+ const due=S.tx.filter(t=>t.type=='exp'&&!t.paid&&t.date==TODAY),late=S.tx.filter(t=>t.type=='exp'&&!t.paid&&t.date<TODAY);
+ const up=S.tx.filter(t=>!t.paid&&t.date>=TODAY).sort((x,y)=>x.date<y.date?-1:1).slice(0,5);
+ let h='<h1>👋 Minha Agenda</h1>';
+ if(due.length)h+=`<div class="alert">⏰ Hoje vence: ${due.map(t=>t.desc+' ('+fmt(t.val)+')').join(', ')}</div>`;
+ const tm=(()=>{const x=new Date(TODAY+'T12:00');x.setDate(x.getDate()+1);return iso(x)})(),amh=S.tx.filter(t=>t.type=='exp'&&!t.paid&&t.date==tm);
+ if(amh.length)h+=`<div class="alert" style="background:var(--card);border:1px solid var(--wn);color:var(--tx)">📅 Amanhã vence: ${amh.map(t=>t.desc+' ('+fmt(t.val)+')').join(', ')}</div>`;
+ if(late.length)h+=`<div class="alert" style="background:var(--ng);color:#fff">⚠️ ${late.length} conta(s) atrasada(s): ${fmt(sum(late))}</div>`;
+ h+=mnav()+`<div class="card"><div class="mu">Saldo do mês (recebido − pago)</div><div class="big ${rec-pag>=0?'ok':'ng'}">${fmt(rec-pag)}</div></div>
+ <div class="grid"><div class="mini"><span class="mu">Recebido</span><b class="ok">${fmt(rec)}</b></div><div class="mini"><span class="mu">Pago</span><b>${fmt(pag)}</b></div><div class="mini"><span class="mu">A pagar</span><b class="wn">${fmt(ap)}</b></div><div class="mini"><span class="mu">A receber</span><b>${fmt(ar)}</b></div></div>
+ <button class="b" style="width:100%;padding:12px;margin-top:10px;background:var(--ok)" onclick="recForm()">💰 Lançar recebimento</button><h3>Próximos vencimentos</h3><div class="card">${up.map(item).join('')||'<span class="mu">Nada pendente 🎉</span>'}</div>
+ <button class="g" onclick="notif()">🔔 ${S.ntf?'Lembretes ativos':'Ativar notificações de lembrete'}</button><p class="mu">Com o app fechado, toque no 🔔 ao lado de cada conta para criar o lembrete no Google Agenda do celular. Nas parceladas e fixas, o lembrete se repete todo mês.</p><button class="b" style="width:100%;padding:12px;margin-top:6px" onclick="impOpen()">📥 Importar dados do Contas em Dia</button><button class="g" style="width:100%;margin-top:8px" onclick="zerar()">🗑️ Zerar dados do app</button><div class="grid" style="margin-top:8px"><button class="g" onclick="bkp()">💾 Fazer backup</button><label class="g" style="text-align:center;cursor:pointer;margin:0;color:var(--mu)">♻️ Restaurar<input type="file" accept=".json" style="display:none" onchange="rst(this.files[0])"></label></div>${DP?'<button class="b" style="width:100%;padding:12px;margin-top:8px" onclick="inst()">📲 Instalar aplicativo</button>':''}`;return h}
+function contas(){const a=inM(S.month).filter(t=>S.filter=='all'||(S.filter=='open'?!t.paid:t.paid)).sort((x,y)=>x.date<y.date?-1:1);
+ return '<h1>📋 Contas</h1>'+mnav()+`<div class="seg">${[['all','Todas'],['open','A vencer'],['paid','Pagas/Recebidas']].map(f=>`<button class="${S.filter==f[0]?'on':''}" onclick="S.filter='${f[0]}';render()">${f[1]}</button>`).join('')}</div><div class="card">${a.map(item).join('')||'<span class="mu">Sem lançamentos.</span>'}</div>`}
+function analise(){const k=S.month,a=inM(k),r=sum(inc(a)),d=sum(exp(a)),sal=r-d,bc=byCat(k),pc=byCat(shift(k,-1)),ents=Object.entries(bc).sort((x,y)=>y[1]-x[1]);
+ let acc=0;const grad=ents.map(([c,v])=>{const s=acc/d*100;acc+=v;return `${CATS[c][0]} ${s}% ${acc/d*100}%`}).join(',')||'#ccc 0 100%';
+ let h='<h1>📊 Análise</h1>'+mnav();
+ h+=`<div class="card"><div class="mu">Resultado de ${mlabel(k)} (receitas − despesas)</div><div class="big ${sal>=0?'ok':'ng'}">${sal>=0?'✅ Positivo':'🔻 Negativo'}: ${fmt(sal)}</div>
+ ${ents.length?`<p>Categoria em que mais gastou: <b>${CATS[ents[0][0]][1]} ${ents[0][0]}</b> (${fmt(ents[0][1])}, ${Math.round(ents[0][1]/d*100)}% das despesas).</p>`:''}</div>
+ <div class="card"><b>Gastos por categoria</b><div class="donut" style="background:conic-gradient(${grad});margin:14px auto"></div>
+ ${ents.map(([c,v])=>{const p=pc[c]||0,df=p?Math.round((v-p)/p*100):null;return `<div style="margin-top:10px"><div class="row"><span>${CATS[c][1]} ${c}</span><span><b>${fmt(v)}</b> <span class="${df>0?'ng':'ok'}" style="font-size:12px">${df===null?'novo':(df>0?'▲':'▼')+' '+Math.abs(df)+'% vs mês ant.'}</span></span></div><div class="bar"><i style="width:${v/ents[0][1]*100}%;background:${CATS[c][0]}"></i></div></div>`}).join('')}</div>`;
+ const ms=[-3,-2,-1,0].map(o=>shift(k,o)),vals=ms.map(m=>[sum(inc(inM(m))),sum(exp(inM(m)))]),mx=Math.max(...vals.flat(),1);
+ h+=`<div class="card"><b>Comparação com meses anteriores</b><div class="mu">🟩 receitas · 🟥 despesas</div><div class="cols">${ms.map((m,i)=>`<div><div class="pair"><i style="height:${vals[i][0]/mx*100}%;background:var(--ok)"></i><i style="height:${vals[i][1]/mx*100}%;background:var(--ng)"></i></div><span class="mu">${mlabel(m)}</span></div>`).join('')}</div></div>`;
+ // previsão
+ const past=[-3,-2,-1].map(o=>shift(NOW,o)),avgE=past.reduce((s,m)=>s+sum(exp(inM(m))),0)/3,avgI=past.reduce((s,m)=>s+sum(inc(inM(m))),0)/3;
+ const cur=inM(NOW),fim=sum(inc(cur))-sum(exp(cur));
+ let acum=fim;const pr=[1,2,3].map(n=>{const s=avgI-avgE;acum+=s;return [shift(NOW,n),s,acum]});
+ const tend=avgE>sum(exp(inM(past[0])))?'subindo':'estável';
+ h+=`<div class="card"><b>🔮 Previsão futura</b><p class="mu">Baseada na média dos últimos 3 meses (receitas ${fmt(avgI)}, despesas ${fmt(avgE)}) e nos lançamentos já agendados.</p>
+ <div class="row"><span>Fechamento previsto de ${mlabel(NOW)}</span><b class="${fim>=0?'ok':'ng'}">${fmt(fim)}</b></div>
+ ${pr.map(p=>`<div class="row" style="margin-top:6px"><span>${mlabel(p[0])}: <span class="${p[1]>=0?'ok':'ng'}">${p[1]>=0?'+':''}${fmt(p[1])}</span></span><span class="mu">acumulado ${fmt(p[2])}</span></div>`).join('')}
+ <p style="margin-bottom:0">${avgI-avgE>=0?'📈 Se mantiver o ritmo, você deve seguir no positivo e poderia investir cerca de '+fmt((avgI-avgE)*0.7)+' por mês.':'📉 Se mantiver o ritmo, você deve fechar no negativo. Reduza '+(Object.entries(byCat(shift(NOW,-1))).sort((x,y)=>y[1]-x[1])[0]||['gastos'])[0]+' para equilibrar.'}</p></div>`;return h}
+const BANKS=[['Nubank','Caixinha / RDB',100,0,false],['Inter','CDB liquidez diária',100,0,false],['C6 Bank','CDB 110% CDI',110,90,false],['Itaú','CDB DI',90,30,false],['Bradesco','CDB Pós',95,90,false],['Banco do Brasil','LCA 92% CDI',92,365,true],['Caixa','LCI 90% CDI',90,180,true],['Mercado Pago','Conta remunerada',105,0,false],['Santander','CDB Pós 98%',98,180,false],['Mercantil','CDB Pós 103% CDI',103,240,false]];
+const irr=d=>d<=180?.225:d<=360?.2:d<=720?.175:.15;
+const net=(pct,ex,d)=>S.cdi*pct/100*(ex?1:1-irr(d));
+const BP={'Nubank':[['Caixinha (RDB) 100% CDI',100,0,0,4],['RDB 105% CDI 1 ano',105,360,0,4],['RDB 108% CDI 2 anos',108,720,0,4]],'Inter':[['CDB liquidez diária 100%',100,0,0,4],['CDB 110% CDI 6 meses',110,180,0,4],['LCI 92% CDI 1 ano',92,360,1,4],['LCA 94% CDI 2 anos',94,720,1,4]],'C6 Bank':[['CDB pós diário 100%',100,0,0,4],['CDB 110% CDI 90 dias',110,90,0,4],['CDB 114% CDI 2 anos',114,720,0,4]],'Itaú':[['Renda fixa DI diário 85%',85,0,0,4],['CDB DI 90% 30 dias',90,30,0,4],['CDB 100% CDI 1 ano',100,360,0,4],['LCI 90% CDI 1 ano',90,360,1,4]],'Bradesco':[['CDB pós diário 90%',90,0,0,4],['CDB 95% CDI 90 dias',95,90,0,4],['LCA 92% CDI 1 ano',92,360,1,4],['CDB 102% CDI 2 anos',102,720,0,4]],'Banco do Brasil':[['CDB DI diário 85%',85,0,0,4],['LCA 92% CDI 1 ano',92,365,1,4],['CDB 98% CDI 2 anos',98,720,0,4]],'Caixa':[['CDB pós diário 80%',80,0,0,4],['LCI 90% CDI 6 meses',90,180,1,4],['CDB 100% CDI 2 anos',100,720,0,4]],'Mercado Pago':[['Conta remunerada 105%',105,0,0,4],['CDB 110% CDI 1 ano',110,360,0,4]],'Santander':[['CDB diário 90%',90,0,0,4],['CDB 98% CDI 180 dias',98,180,0,4],['LCI 92% CDI 1 ano',92,360,1,4],['CDB 104% CDI 2 anos',104,720,0,4]],'Mercantil':[['CDB Liquidez Diária (taxa estimada)',90,0,0,3],['CDB Pós 103% CDI (8 meses)',103,240,0,3],['CDB Pós 103,25% CDI (20 meses)',103.25,600,0,3],['CDB Pós 101,5% CDI (30 meses)',101.5,900,0,3]]};
+function bk(){const B=Object.keys(BP);if(!BP[S.bank])S.bank=B[0];
+ const past=[-3,-2,-1].map(o=>shift(NOW,o)),sug=Math.max(0,Math.round(past.reduce((s,m)=>s+sum(inc(inM(m)))-sum(exp(inM(m))),0)/3*0.7)),V=S.av==null?(sug||1000):S.av;
+ const P=[...BP[S.bank],['Tesouro Selic (via '+S.bank+')',100-10/S.cdi,0,0,5]],st=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+ const calc=(p,h)=>{const r=S.cdi*(S.ov[S.bank+'|'+p[0]]??p[1])/100,n=p[3]?r:r*(1-irr(h));return{p,n,g:V*Math.pow(1+n/100,h/365)-V}};
+ const H=[[90,'Curto prazo','3 meses'],[360,'Médio prazo','1 ano'],[720,'Longo prazo','2 anos']];
+ const rows=H.map(([h,t,l])=>{const R=P.filter(p=>p[2]<=h&&(!S.dly||p[2]==0)).map(p=>calc(p,h)),top=[...R].sort((a,b)=>b.g-a.g)[0],sf=[...R].sort((a,b)=>b.p[4]-a.p[4]||b.g-a.g)[0],dl=P.filter(p=>p[2]==0).map(p=>calc(p,h)).sort((a,b)=>b.g-a.g)[0];
+  return `<div class="mini" style="margin-bottom:8px"><b>${t}</b> <span class="mu">(${l})</span><br>🏆 <b>Rende mais:</b> ${top.p[0]} <span class="ok">+${fmt(top.g)}</span> · ${top.n.toFixed(1)}% a.a.<br>🛡️ <b>Mais seguro:</b> ${sf.p[0]} <span class="wn">${st(sf.p[4])}</span><br>💧 <b>Saque diário:</b> ${dl.p[0]} <span class="ok">+${fmt(dl.g)}</span></div>`}).join('');
+ return `<div class="card" style="border-color:var(--ok)"><b>🏦 Meu banco</b><select style="margin-top:8px" onchange="S.bank=this.value;save();render()">${B.map(b=>`<option ${b==S.bank?'selected':''}>${b}</option>`).join('')}</select>
+ <div class="seg" style="margin-top:10px"><button class="${!S.dly?'on':''}" onclick="S.dly=0;render()">Todas as opções</button><button class="${S.dly?'on':''}" onclick="S.dly=1;render()">Só saque diário</button></div>
+ <p class="mu">Simulando ${fmt(V)} (valor do Consultor) no ${S.bank}, ganho líquido de IR.</p>${rows}
+ <div class="scroll"><table><tr><th>Produto</th><th>% CDI</th><th>Líq. a.a.</th><th>Saque</th><th>Seg.</th></tr>${P.filter(p=>!S.dly||p[2]==0).map(p=>calc(p,Math.max(p[2],30))).sort((a,b)=>b.n-a.n).map(r=>`<tr><td>${r.p[0]}${r.p[3]?' <span class="pill">isento IR</span>':''}</td><td><input type="number" step="0.5" style="width:64px;padding:5px" value="${+(S.ov[S.bank+'|'+r.p[0]]??r.p[1]).toFixed(1)}" data-k="${S.bank}|${r.p[0]}" onchange="ov(this)"></td><td class="ok"><b>${r.n.toFixed(2)}%</b></td><td>${r.p[2]?r.p[2]+'d':'diário'}</td><td class="wn">${st(r.p[4])}</td></tr>`).join('')}</table></div>
+ <p class="mu" style="margin-bottom:0">CDI de referência: 13,65% a.a. (B3, 03/12/2026) e Selic em 13,75% a.a. Os % de cada produto são estimativas de 08/12/2026: toque no % para ajustar ao que seu banco oferece, e o app recalcula tudo. Segurança: Tesouro Selic (5) tem garantia do governo; CDB, LCI e LCA (4) contam com FGC até R$ 250 mil por CPF.</p></div>`}
+function adv(){const past=[-3,-2,-1].map(o=>shift(NOW,o)),sob=past.reduce((s,m)=>s+sum(inc(inM(m)))-sum(exp(inM(m))),0)/3,sug=Math.max(0,Math.round(sob*0.7)),V=S.av==null?(sug||1000):S.av,d=S.pdays;
+ const O=[['Tesouro Selic','Governo federal',S.cdi-0.1,0,false,5,'Garantia do Tesouro Nacional'],['Poupança','Banco (FGC)',6.17,0,true,4,'Isenta de IR, rende pouco'],['CDB 100% CDI','Banco grande (FGC)',S.cdi,0,false,4,'FGC até R$ 250 mil'],['CDB 112% CDI','Banco médio (FGC)',S.cdi*1.12,90,false,3,'FGC até R$ 250 mil'],['LCI/LCA 92% CDI','Banco (FGC)',S.cdi*.92,180,true,4,'Isenta de IR']];
+ const R=O.filter(o=>o[3]<=d).map(o=>{const n=o[4]?o[2]:o[2]*(1-irr(d)),g=V*Math.pow(1+n/100,d/365)-V;return{o,n,g}});
+ const top=[...R].sort((a,b)=>b.g-a.g)[0],safe=[...R].sort((a,b)=>b.o[5]-a.o[5]||b.g-a.g)[0],bal=R.filter(r=>r.o[5]>=4).sort((a,b)=>b.g-a.g)[0]||safe;
+ const st=n=>'★'.repeat(n)+'☆'.repeat(5-n),pl=['30 dias','90 dias','6 meses','1 ano','2 anos','mais de 2 anos'][[30,90,180,360,720,1000].indexOf(d)];
+ return `<div class="card" style="border-color:var(--pr)"><b>🧭 Consultor do mês</b>
+ <p class="mu">Nos últimos 3 meses sobrou em média <b>${fmt(sob)}</b>/mês. Sugestão: investir ${fmt(sug)} (70% da sobra).</p>
+ <div class="row"><input type="number" step="0.01" value="${V}" onchange="S.av=+this.value;render()"><button class="g" onclick="S.av=null;render()" style="white-space:nowrap">Usar sugestão</button></div>
+ <p class="mu">Simulação de ${fmt(V)} por ${pl}, com CDI a ${S.cdi}% a.a. (altere o prazo abaixo).</p>
+ <div class="mini" style="margin-bottom:8px">💰 <b>Rende mais:</b> ${top.o[0]} · <span class="ok">+${fmt(top.g)}</span></div>
+ <div class="mini" style="margin-bottom:8px">🛡️ <b>Mais seguro:</b> ${safe.o[0]} · <span class="ok">+${fmt(safe.g)}</span></div>
+ <div class="mini" style="margin-bottom:10px">⚖️ <b>Melhor equilíbrio:</b> ${bal.o[0]} · <span class="ok">+${fmt(bal.g)}</span></div>
+ <div class="scroll"><table><tr><th>Opção</th><th>Ganho líq.</th><th>Segurança</th><th>Saque</th></tr>${R.sort((a,b)=>b.g-a.g).map(r=>`<tr><td><b>${r.o[0]}</b><br><span class="mu">${r.o[6]}</span></td><td class="ok"><b>${fmt(r.g)}</b><br><span class="mu">${r.n.toFixed(2)}% a.a.</span></td><td class="wn">${st(r.o[5])}</td><td>${r.o[3]?r.o[3]+'d':'diário'}</td></tr>`).join('')}</table></div>
+ ${V>250000?'<p class="wn">⚠️ Acima de R$ 250 mil, divida entre bancos: o FGC cobre esse limite por CPF em cada instituição.</p>':''}
+ <p class="mu" style="margin-bottom:0">O CDI é a taxa de referência, não um produto: CDB, LCI e LCA pagam um % dele. Tesouro Selic é o mais seguro (risco do governo); CDBs e LCIs contam com FGC. Valores são estimativas ilustrativas, não recomendação de investimento: confira as taxas reais no seu banco.</p></div>`}
+function invest(){const d=S.pdays;
+ const rk=BANKS.filter(b=>b[3]<=d).map(b=>({b,n:net(b[2],b[4],d)})).sort((x,y)=>y.n-x.n);
+ let h='<h1>💹 Investimentos</h1>';
+ h+=`<div class="card"><button class="b" style="width:100%;padding:12px" onclick="upd(true)">${S.ld?'⏳ Atualizando…':'🔄 Atualizar taxas agora'}</button><p class="mu" style="margin:8px 0">${S.rt?'Fonte: Banco Central · CDI '+S.rt.cdi+'% e Selic '+S.rt.selic+'% a.a. (dado de '+S.rt.data+') · consultado '+new Date(S.rt.t).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'Toque para buscar o CDI e a Selic reais de hoje no Banco Central. O valor dos seus investimentos é recalculado na hora.'}</p><div class="row"><span>CDI anual (%)</span><input type="number" step="0.1" value="${S.cdi}" style="width:90px" onchange="S.cdi=+this.value;save();render()"></div>
+ <label>Por quanto tempo pretende deixar o dinheiro?</label><select onchange="S.pdays=+this.value;render()">${[[30,'30 dias'],[90,'90 dias'],[180,'6 meses'],[360,'1 ano'],[720,'2 anos'],[1000,'Mais de 2 anos']].map(o=>`<option value="${o[0]}" ${d==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+ ${adv()}${bk()}<div class="card"><b>🏆 Melhor opção por banco (rendimento líquido a.a.)</b><div class="scroll"><table><tr><th>Banco</th><th>Produto</th><th>Líq. a.a.</th><th>Saque</th></tr>
+ ${rk.map((r,i)=>`<tr><td>${i==0?'🥇 ':''}<b>${r.b[0]}</b></td><td>${r.b[1]}${r.b[4]?' <span class="pill">isento IR</span>':''}</td><td class="ok"><b>${r.n.toFixed(2)}%</b></td><td>${r.b[3]?'após '+r.b[3]+'d':'diário'}</td></tr>`).join('')}</table></div>
+ <p class="mu" style="margin-bottom:0">Líquido já desconta IR regressivo (22,5% até 180d, 20% até 360d, 17,5% até 720d, 15% acima). Taxas dos bancos são exemplos: confirme no app de cada banco.</p></div>`;
+ const tot=S.inv.reduce((s,i)=>s+i.val,0);
+ h+=`<h3>Meus investimentos <span class="mu">· total ${fmt(tot)}</span></h3>`+S.inv.map(i=>{const dias=Math.max(0,Math.round((new Date(TODAY)-new Date(i.date))/864e5)),an=net(i.pct,i.exempt,Math.max(dias,30))/100,atual=i.val*Math.pow(1+an,dias/365),lib=new Date(new Date(i.date).getTime()+i.car*864e5),livre=i.car==0||iso(lib)<=TODAY;
+  return `<div class="card"><div class="row"><b>${i.bank} · ${i.prod}</b><button class="g" onclick="S.inv=S.inv.filter(x=>x.id!=${i.id});save();render()">✕</button></div>
+  <div class="row"><span class="mu">Aplicado ${fmt(i.val)} em ${dbr(i.date)}</span><b class="ok">${fmt(atual)}</b></div>
+  <div class="mu">Rende ~${fmt(i.val*an/12)}/mês líquido · ${livre?'<span class="ok">disponível para saque</span>':'<span class="wn">saque liberado em '+iso(lib).split('-').reverse().join('/')+'</span>'}</div></div>`}).join('')||'<div class="card mu">Nenhum investimento cadastrado.</div>';
+ return h+'<button class="b" onclick="form(\'inv\')" style="width:100%;padding:12px">+ Adicionar investimento</button>'}
+function form(t){const s=document.getElementById('sheet');
+ if(t=='inv')s.innerHTML=`<h3 style="margin-top:0">Novo investimento</h3><label>Banco</label><input id="f1" placeholder="Ex: Nubank"><label>Produto</label><input id="f2" placeholder="Ex: CDB 100% CDI"><label>Valor (R$)</label><input id="f3" type="number" step="0.01"><label>% do CDI</label><input id="f4" type="number" value="100"><label>Carência para saque (dias, 0 = diário)</label><input id="f5" type="number" value="0"><label>Data da aplicação</label><input id="f6" type="date" value="${TODAY}"><label>Isento de IR (LCI/LCA)?</label><select id="f7"><option value="0">Não</option><option value="1">Sim</option></select><p><button class="b" onclick="addInv()" style="width:100%;padding:12px">Salvar</button> <button class="g" onclick="cm()" style="width:100%;margin-top:6px">Cancelar</button></p>`;
+ else s.innerHTML=`<h3 style="margin-top:0">Novo lançamento</h3><div class="seg"><button id="te" class="on" onclick="stype('exp')">Despesa</button><button id="ti" onclick="stype('inc')">Recebimento</button></div><input type="hidden" id="ft" value="exp"><label>Descrição</label><input id="f1"><label>Categoria</label><select id="f2">${EXP.map(c=>`<option>${c}</option>`).join('')}</select><label>Valor (R$)</label><input id="f3" type="number" step="0.01"><label>Vencimento / data</label><input id="f4" type="date" value="${TODAY}"><label>Repetição (o valor acima é o de cada parcela/mês)</label><select id="f5" onchange="pn.style.display=this.value=='p'?'block':'none'"><option value="0">Única (não repete)</option><option value="p">Parcelada (escolher nº de parcelas)</option><option value="f">Fixa: repete todo mês, para sempre</option></select><div id="pn" style="display:none"><label>Número de parcelas</label><input id="f6" type="number" min="2" max="120" value="6"></div><p><button class="b" onclick="addTx()" style="width:100%;padding:12px">Salvar</button> <button class="g" onclick="cm()" style="width:100%;margin-top:6px">Cancelar</button></p>`;
+ document.getElementById('modal').classList.add('on')}
+function cm(){document.getElementById('modal').classList.remove('on')}
+function stype(t){ft.value=t;te.className=t=='exp'?'on':'';ti.className=t=='inc'?'on':'';f2.innerHTML=(t=='exp'?EXP:INC).map(c=>`<option>${c}</option>`).join('')}
+function addTx(){const v=+f3.value,d=f4.value;if(!f1.value||!v||!d){alert('Preencha descrição, valor e data.');return}
+ const m=f5.value,N=m=='p'?Math.max(2,+f6.value||2):1,sid=m=='0'?0:uid++,dy=+d.slice(8);
+ for(let i=0;i<(m=='f'?12:N);i++)S.tx.push({id:uid++,desc:f1.value+(m=='p'?' ('+(i+1)+'/'+N+')':''),cat:f2.value,val:v,date:addM(d,i,dy),type:ft.value,paid:false,sid,tot:m=='p'?N:0,n:i+1});
+ if(m=='f')S.ser.push({sid,desc:f1.value,cat:f2.value,val:v,dy,type:ft.value,last:shift(d.slice(0,7),11)});
+ save();cm();render()}
+function addInv(){if(!f1.value||!+f3.value){alert('Informe banco e valor.');return}
+ S.inv.push({id:uid++,bank:f1.value,prod:f2.value||'Investimento',val:+f3.value,pct:+f4.value,car:+f5.value,date:f6.value,exempt:f7.value=='1'});save();cm();render()}
+function notif(){if(!('Notification' in window)){alert('Seu navegador não suporta notificações. Os avisos aparecem no topo ao abrir o app.');return}
+ Notification.requestPermission().then(p=>{S.ntf=p=='granted';render();if(S.ntf)ping()})}
+function ping(){const d=S.tx.filter(t=>t.type=='exp'&&!t.paid&&t.date==TODAY);if(d.length&&S.ntf)try{new Notification('Conta vence hoje',{body:d.map(t=>t.desc+' '+fmt(t.val)).join(', ')})}catch(e){}}
+const TABS=[['home','🏠','Início'],['contas','📋','Contas'],['analise','📊','Análise'],['invest','💹','Investir']];
+function render(){document.getElementById('nav').innerHTML=TABS.map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="S.tab='${t[0]}';render();scrollTo(0,0)"><span>${t[1]}</span>${t[2]}</button>`).join('');
+ document.getElementById('app').innerHTML='<div class="mu" style="text-align:center;margin-bottom:8px">Desenvolvido por <b>Gabriel Brunelli</b></div>'+{home,contas,analise,invest}[S.tab]()+(S.tab=='home'||S.tab=='contas'?'<button class="fab" onclick="form(\'tx\')">+</button>':'')}
+try{S.ntf=Notification.permission=='granted'}catch(e){}
+try{const q=JSON.parse(localStorage.getItem('agenda-rates'));if(q&&q.cdi){S.cdi=q.cdi;S.selic=q.selic;S.rt=q}}catch(e){}
+let DP=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DP=e;render()});
+function inst(){if(!DP)return;DP.prompt();DP.userChoice.finally(()=>{DP=null;render()})}
+function bkp(){const b=new Blob([localStorage.getItem('agenda-fin')||'{}'],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='agenda-financeira-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();a.remove();toast('Backup gerado. Guarde o arquivo no Google Drive.')}
+function rst(f){if(!f)return;const r=new FileReader();r.onload=e=>{try{const j=JSON.parse(e.target.result);if(!Array.isArray(j.tx))throw 0;j.z=1;localStorage.setItem('agenda-fin',JSON.stringify(j));location.reload()}catch(x){toast('Arquivo de backup inválido.')}};r.readAsText(f)}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+S.tx.forEach(t=>rc(t.cat,t.type=='inc'));ext();save();render();ping();if(!S.rt||Date.now()-S.rt.t>432e5)upd(false);
+</script></body></html>
